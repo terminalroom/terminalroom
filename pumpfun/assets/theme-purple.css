@@ -1,0 +1,160 @@
+/* ============================================================
+   ROOM — THEME v2 "SOLANA DUOTONE"
+   Skin modern di atas styles.css: ungu Solana #9945ff × hijau
+   neon #00ff85, panel kaca, gradien section, glow, rounded.
+   KONSEP & KONTEN TIDAK BERUBAH — hapus <link theme.css> untuk
+   kembali ke tampilan lama (backup: ROUSE-backup-sebelum-UI-baru.zip)
+   ============================================================ */
+
+:root {
+  --th-purple: #9945ff;
+  --th-purple-soft: #c4a3ff;
+  --th-green: #00ff85;
+  --th-green-soft: #5cffae;
+  /* re-tune var lama: bg keunguan + aksen balik ke hijau neon */
+  --room-bg: #0a0514;
+  --room-bg-elevated: #0e0719;
+  --room-bg-panel: #150b26;
+  --room-border: #2b1846;
+  --room-border-bright: #45268f;
+  --room-green: #00ff85;
+  --room-green-bright: #5cffae;
+  --room-green-dim: #0e7a4a;
+}
+
+/* ---------- latar global: gradasi ungu-hijau, bukan hitam polos ---------- */
+html { background: #06030c; }
+body, body.bg-black {
+  background:
+    radial-gradient(1100px 520px at 85% -5%, rgba(153, 69, 255, .18), transparent 60%),
+    radial-gradient(900px 480px at -10% 35%, rgba(0, 255, 133, .08), transparent 55%),
+    radial-gradient(1000px 600px at 110% 100%, rgba(0, 255, 133, .07), transparent 55%),
+    linear-gradient(180deg, #0b0418 0%, #06030c 55%, #070313 100%) !important;
+  background-attachment: fixed;
+}
+::selection { background: rgba(153, 69, 255, .55); color: #fff; }
+
+/* scrollbar tipis ungu */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #07030f; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #45268f, #1d0f38); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #9945ff; }
+
+/* ---------- header & footer: kaca ungu ---------- */
+header[class] {
+  background: rgba(13, 6, 24, .72) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(153, 69, 255, .28) !important;
+}
+footer[class] {
+  background: linear-gradient(180deg, rgba(153, 69, 255, .07), rgba(4, 2, 9, .85)) !important;
+  border-top: 1px solid rgba(153, 69, 255, .28) !important;
+}
+
+/* ---------- section landing/docs/tokenomics: selang-seling ungu × hijau ---------- */
+main section { border-color: rgba(153, 69, 255, .20) !important; }
+main section:nth-of-type(odd) {
+  background: linear-gradient(180deg, rgba(153, 69, 255, .085) 0%, rgba(153, 69, 255, .015) 75%);
+}
+main section:nth-of-type(even) {
+  background: linear-gradient(180deg, rgba(0, 255, 133, .055) 0%, rgba(0, 255, 133, .012) 75%);
+}
+
+/* ---------- judul: teks gradasi ungu → hijau ---------- */
+h1, h2 {
+  background: linear-gradient(95deg, #e3d3ff 0%, #b07aff 38%, #9945ff 60%, #00ff85 105%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+/* ---------- panel & kartu: kaca berpendar, sudut membulat ---------- */
+.bg-\[\#050505\], .bg-\[\#08050e\], .bg-\[\#110a1e\], .bg-\[\#0a0507\] {
+  background:
+    linear-gradient(165deg, rgba(153, 69, 255, .12) 0%, rgba(8, 4, 16, .94) 40%, rgba(0, 255, 133, .05) 130%) !important;
+  border-radius: 14px;
+}
+.border-\[\#1a1a1a\] { border-color: rgba(153, 69, 255, .22) !important; }
+.border-\[\#141414\], .border-\[\#111\] { border-color: rgba(153, 69, 255, .15) !important; }
+.border-\[\#222\], .border-\[\#2a2a2a\], .hover\:border-\[\#444\]:hover { border-color: rgba(196, 163, 255, .30) !important; }
+.border-\[\#2e1a4a\] { border-color: rgba(153, 69, 255, .55) !important; }
+.border-\[\#3a1a22\] { border-color: rgba(255, 51, 85, .4) !important; }
+
+/* kartu token: hover terangkat + glow duotone */
+article {
+  border-radius: 16px !important;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+article:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 255, 133, .4) !important;
+  box-shadow: 0 14px 40px -14px rgba(153, 69, 255, .5), 0 0 0 1px rgba(0, 255, 133, .15);
+}
+
+/* kotak hitam di dalam panel → ungu gelap transparan */
+.bg-black { background: rgba(6, 3, 12, .55) !important; border-radius: 10px; }
+body.bg-black { border-radius: 0; }
+.bg-\[\#080808\] { background: rgba(153, 69, 255, .08) !important; border-radius: 8px; }
+.hover\:bg-\[\#0a0a0a\]:hover, .hover\:bg-\[\#050505\]:hover { background: rgba(153, 69, 255, .10) !important; }
+
+/* ---------- tombol utama: gradasi ungu×hijau + glow ---------- */
+.bg-\[\#150a26\], .btn-primary {
+  background: linear-gradient(135deg, rgba(153, 69, 255, .32) 0%, rgba(76, 29, 149, .25) 55%, rgba(0, 255, 133, .16) 100%) !important;
+  border: 1px solid rgba(153, 69, 255, .6) !important;
+  color: #e4d5ff !important;
+  border-radius: 10px;
+  box-shadow: 0 0 20px -8px rgba(153, 69, 255, .7), inset 0 0 14px -9px rgba(0, 255, 133, .8);
+  transition: all .2s ease;
+}
+.hover\:bg-\[\#1d0f38\]:hover, .btn-primary:hover {
+  border-color: rgba(0, 255, 133, .65) !important;
+  color: #ecfff5 !important;
+  box-shadow: 0 0 28px -8px rgba(0, 255, 133, .65), inset 0 0 16px -8px rgba(153, 69, 255, .9);
+  transform: translateY(-1px);
+}
+.btn, a[class*="border-"], button[class*="border-"] { border-radius: 10px; }
+img { border-radius: 10px; }
+
+/* ---------- input & select: fokus glow hijau ---------- */
+input[class], select[class] {
+  background: rgba(10, 5, 20, .8) !important;
+  border-color: rgba(153, 69, 255, .35) !important;
+  border-radius: 10px;
+}
+input[class]:focus, select[class]:focus {
+  border-color: #00ff85 !important;
+  box-shadow: 0 0 0 3px rgba(0, 255, 133, .14);
+  outline: none;
+}
+
+/* ---------- aksen hijau neon balik: titik denyut, status, LIVE ---------- */
+.pulse-green {
+  background: #00ff85 !important;
+  box-shadow: 0 0 10px rgba(0, 255, 133, .9);
+}
+span.rounded-full.bg-\[\#9945ff\] { background: #00ff85 !important; box-shadow: 0 0 8px rgba(0, 255, 133, .8); }
+
+/* label kecil & garis pemisah baris tabel */
+.label { color: #8d79b8; }
+.text-\[\#666\] { color: #7e6da8 !important; }
+.text-\[\#555\] { color: #6a5a92 !important; }
+.text-\[\#888\] { color: #9d8cc4 !important; }
+
+/* ---------- sidebar modul console ---------- */
+aside { border-right-color: rgba(153, 69, 255, .22) !important; }
+aside button:hover { background: rgba(153, 69, 255, .10) !important; border-radius: 8px; }
+
+/* ---------- efek lama dilembutkan ---------- */
+.scanlines::before, .scanlines::after { opacity: .3 !important; }
+.vignette { opacity: .5; }
+.bg-grid { opacity: .25 !important; }
+
+/* modal support: kaca ungu */
+#room-support-modal > div {
+  background: linear-gradient(160deg, rgba(26, 12, 48, .92), rgba(8, 4, 16, .96)) !important;
+  border: 1px solid rgba(153, 69, 255, .5) !important;
+  border-radius: 18px;
+  box-shadow: 0 24px 80px -20px rgba(153, 69, 255, .55), 0 0 0 1px rgba(0, 255, 133, .1);
+  backdrop-filter: blur(10px);
+}
